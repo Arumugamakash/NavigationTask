@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">  
+  <xacro:macro name="agv_ir" params="base_link link_name xyz_ir rpy_ir">
+
+	<link name="${link_name}_link">
+		<inertial>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+			<mass value="0.001"/>
+			<inertia ixx="0.001666" ixy="0" ixz="0" iyy="0.001666" iyz="0" izz="0.001666"/>
+		</inertial>	
+
+		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://object_based_naviogation/meshes/OTAv07_meshes/FotoelektrikSensor.stl" scale="0.0015 0.0015 0.0015"/>
+			</geometry>
+		</visual>
+
+		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<box size="0.01 0.01 0.01" />
+			</geometry>
+		</collision>
+	</link>
+     
+	<joint name="${link_name}_joint" type="fixed">
+		<origin xyz="${xyz_ir}" rpy="${rpy_ir}"/>
+		<parent link="${base_link}"/>
+		<child link="${link_name}_link"/>
+	</joint>
+    
+
+	<gazebo reference="${link_name}_link">
+		<sensor type="gpu_lidar" name="${link_name}_sensor">
+		
+		<!-- tortoisebot/base_link/ir1_sensor -->
+		<!-- name="${link_name}_sensor" -->
+			<pose>0 0 0 0 0 0</pose>
+			<ray>
+			<scan>
+				<horizontal>
+				<samples>3</samples>     <!-- IMPORTANT -->  <!--<samples>1</samples> -->
+				<resolution>1</resolution>
+			    <min_angle>-0.5</min_angle>  <!-- ~3 degrees either side -->
+                <max_angle>0.5</max_angle>
+				</horizontal>
+			</scan>
+
+			<range>
+				<min>0.02</min>
+				<max>1.5</max>   <!-- IR range -->
+				<resolution>0.01</resolution>
+			</range>
+			</ray>
+
+			<always_on>true</always_on>
+			<update_rate>5</update_rate>
+			<visualize>true</visualize>
+
+			
+			<topic>ir/${link_name}</topic>
+			<!-- <frame_id>${link_name}_link</frame_id>  -->
+			<ignition_frame_id>${link_name}_link</ignition_frame_id>
+			
+		</sensor>
+	</gazebo>
+
+  </xacro:macro>	  
+</robot>

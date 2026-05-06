@@ -1,0 +1,354 @@
+<?xml version="1.0"?>
+<robot name="tortoisebot">
+
+<!-- body of robot -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.6 0.3 0.3"/>
+      </geometry>
+      <material name="silver">
+        <color rgba="0.75 0.75 0.75 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.6 0.3 0.3"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.015" iyy="0.0375" izz="0.0375" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <link name ="base_footprint"></link>
+    <joint name="base_footprint_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin rpy="0 0 0" xyz="0 0 -0.1"/>
+    </joint>
+
+    <!--robot front caster -->
+   <link name="front_caster">
+    <visual>
+      <geometry>
+        <box size="0.1 0.1 0.2"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.1 0.1 0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.00083" iyy="0.00083" izz="0.000167" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="front_caster_joint" type="continuous">
+    <axis xyz="0 0 1"/>
+    <parent link="base_link"/>
+    <child link="front_caster"/>
+    <origin rpy="0 0 0" xyz="0.3 0 0"/>
+  </joint>
+
+    <!--robot front wheel -->
+  <link name="front_wheel">
+    <visual>
+      <geometry>
+        <cylinder length="0.05" radius="0.035"/>
+      </geometry>
+       <material name="black">
+          <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.05" radius="0.035"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="5.1458e-5" iyy="5.1458e-5" izz="6.125e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="front_wheel_joint" type="continuous">
+    <axis xyz="0 0 1"/>
+    <parent link="front_caster"/>
+    <child link="front_wheel"/>
+    <origin rpy="-1.5708 0 0" xyz="0.05 0 -.15"/>
+  </joint>
+
+  <!--robot right wheel -->
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <cylinder length="0.05" radius="0.035"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.05" radius="0.035"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="5.1458e-5" iyy="5.1458e-5" izz="6.125e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <axis xyz="0 0 1"/>
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin rpy="-1.5708 0 0" xyz="-0.2825 -0.125 -.15"/>
+  </joint>
+
+    <!--robot left wheel -->
+    <link name="left_wheel">
+    <visual>
+      <geometry>
+        <cylinder length="0.05" radius="0.035"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.05" radius="0.035"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="5.1458e-5" iyy="5.1458e-5" izz="6.125e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <axis xyz="0 0 1"/>
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin rpy="-1.5708 0 0" xyz="-0.2825 0.125 -.15"/>
+  </joint>
+  
+  <!-- lidar of robot -->
+    <link name="lidar_link">
+      <visual>
+        <geometry>
+          <cylinder radius="0.03" length="0.05"/> 
+        </geometry>
+        <material name="red">
+          <color rgba="1 0 0 1"/>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Fixed joint to attach LIDAR to parent -->
+    <joint name="lidar_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_link"/>
+      <origin xyz="0 0 0.18" rpy="0 0 0"/>
+    </joint>
+
+    
+
+    <!-- LIDAR Link -->
+    <gazebo reference="lidar_link">
+        <sensor name='gpu_lidar' type='gpu_lidar'>"
+          <pose relative_to='lidar_link'>0 0 0 0 0 0</pose>
+          <gz_frame_id>lidar_link</gz_frame_id>
+          <topic>/scan</topic>
+          <update_rate>10</update_rate>
+          <ray>
+              <scan>
+                  <horizontal>
+                      <samples>720 </samples>
+                      <resolution>1</resolution>
+                      <min_angle>-3.14159</min_angle>
+                      <max_angle>3.14159</max_angle>
+                  </horizontal>
+                  <vertical>
+                      <samples>1</samples>
+                      <resolution>0.01</resolution>
+                      <min_angle>0</min_angle>
+                      <max_angle>0</max_angle>
+                  </vertical>
+              </scan>
+              <range>
+                  <min>0.07</min>
+                  <max>10.0</max>
+                  <resolution>0.01</resolution>
+              </range>
+          </ray>
+          <always_on>1</always_on>
+          <visualize>true</visualize>
+          <!-- lidar_plugin -->
+      <!-- <plugin  filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"> 
+        <render_engine>ogre2</render_engine>
+      </plugin> -->
+      </sensor>
+      
+    </gazebo>
+
+    <!-- ================= IR SENSOR LINK ================= -->
+  <link name="ir_link">
+
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="0.001" ixy="0" ixz="0"
+               iyy="0.001" iyz="0"
+               izz="0.001"/>
+    </inertial>
+
+    <!-- Visual (optional) -->
+    <visual>
+      <geometry>
+        <box size="0.02 0.02 0.02"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.02 0.02 0.02"/>
+      </geometry>
+    </collision>
+
+    <!-- IR SENSOR (RAY) -->
+    <sensor name="ir_sensor" type="ray">
+
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/ir</topic>
+
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>1</samples>       <!-- IR = single beam -->
+            <resolution>1</resolution>
+            <min_angle>0.08</min_angle>
+            <max_angle>0.35</max_angle>
+          </horizontal>
+        </scan>
+
+        <range>
+          <min>0.02</min>
+          <max>1.5</max>              <!-- IR range -->
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <visualize>true</visualize>
+
+    </sensor>
+
+  </link>
+
+
+  <!-- ================= JOINT ================= -->
+  <joint name="ir_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ir_link"/>
+    <origin xyz="0.15 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+    <link name="front_camera_link">
+        <visual>
+            <geometry>
+                <box size="0.010 0.03 0.03"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+    </link>
+
+    <joint name="front_camera_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="front_camera_link"/>
+        <origin xyz="0.33 0 0.13" rpy="0 0 0"/>
+    </joint>
+
+    <link name="front_camera_optical_link"/> 
+
+    <joint name="front_camera_optical_joint" type="fixed">
+        <parent link="front_camera_link"/>
+        <child link="front_camera_optical_link"/>
+        <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    </joint>
+
+   
+    <gazebo reference="front_camera_link">
+        <sensor name="front_rgbd_camera" type="rgbd_camera">    
+            <pose>0 0 0 0 0 0</pose>
+            <always_on>true</always_on>
+            <update_rate>10</update_rate>
+            <topic>/front_camera</topic>
+            <gz_frame_id>front_camera_optical_link</gz_frame_id>
+            <camera name="depth">
+                <horizontal_fov>0.7</horizontal_fov>
+
+                <image>
+                    <width>320</width>
+                    <height>240</height>
+                    <format>R8G8B8</format>
+                </image>
+                    
+                <clip>
+                    <near>0.01</near>
+                    <far>8.0</far>
+                </clip>
+                
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0</mean>
+                    <stddev>0.005</stddev>
+                </noise>
+
+            </camera>
+        </sensor>
+    </gazebo> 
+
+
+    <!-- odom,cmd_vel,tf topic-->
+    <gazebo>
+        <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+            <left_joint>left_wheel_joint</left_joint>
+            <right_joint>right_wheel_joint</right_joint>
+            
+            <wheel_separation>0.25</wheel_separation>
+            <wheel_radius>0.035</wheel_radius>
+            
+            <frame_id>odom</frame_id>
+            <odom_topic>odom</odom_topic>
+            <!-- <child_frame_id>base_link</child_frame_id>base_footprint -->
+             <child_frame_id>base_footprint</child_frame_id>
+           
+            <topic>cmd_vel</topic>
+            <tf_topic>tf</tf_topic>
+            <publish_odom>true</publish_odom>
+            <publish_tf>true</publish_tf>
+
+        </plugin>
+    </gazebo>
+
+  <gazebo>
+    <plugin
+      filename="gz-sim-joint-state-publisher-system"
+      name="gz::sim::systems::JointStatePublisher">
+      
+      <topic>joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+      <joint_name>front_caster_joint</joint_name>
+      <joint_name>front_wheel_joint</joint_name>
+      
+    </plugin>
+    </gazebo>
+
+</robot>

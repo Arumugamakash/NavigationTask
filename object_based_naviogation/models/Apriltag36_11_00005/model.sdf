@@ -1,0 +1,24 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <model name='Apriltag36_11_00005'>
+    <link name='main'>
+    <pose frame=''>7.7 16.0 0.38 1.5708 0 3.00508</pose>
+      <visual name='main_Visual'>
+        <geometry>
+          <box>
+           <size>0.3 0.3 0.01</size>
+          </box>
+        </geometry>
+             <material>
+                  <pbr>
+                      <metal>
+                          <albedo_map>model://Apriltag36_11_00005/materials/textures/tag36_11_00005.png</albedo_map>
+                      </metal>
+                  </pbr>
+                  <diffuse>0.8 0.8 0.8 1</diffuse>	
+          </material>
+      </visual>
+     </link>
+    <static>1</static>
+  </model>
+</sdf>

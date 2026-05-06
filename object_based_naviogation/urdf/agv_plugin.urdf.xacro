@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- Joint State Publisher -->
+  <xacro:macro name="agv_joints_state_publisher">    
+  	<gazebo>
+         <!-- <plugin name="joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so"> -->
+         <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+            <jointName>caster_front_left_wheel_joint,caster_front_right_wheel_joint,caster_back_left_wheel_joint,caster_back_right_wheel_joint</jointName>
+            <updateRate>10.0</updateRate>
+            <topic>joint_states</topic>
+            <alwaysOn>true</alwaysOn>
+         </plugin>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Differential Drive Plugin-->
+  <xacro:macro name="agv_diff_drive">
+    <gazebo>
+       <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+            <left_joint>wheel_left_base</left_joint>
+            <right_joint>wheel_right_base</right_joint>
+            
+            <wheel_separation>0.60</wheel_separation>
+            <wheel_radius>0.1</wheel_radius>
+            
+            <frame_id>odom</frame_id>
+            <odom_topic>odom</odom_topic>
+            
+            <child_frame_id>base_link</child_frame_id>
+           
+            <topic>cmd_vel</topic>
+            <tf_topic>tf</tf_topic>
+            <publish_odom>true</publish_odom>
+            <publish_tf>true</publish_tf>
+
+        </plugin>
+    </gazebo>
+  </xacro:macro>
+
+</robot>
